@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kerala State Lottery - Official Portal</title>
+  <title>Goa State Gov Lottery - Official Portal</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
     body { background: linear-gradient(135deg, #0f172a, #1e3a8a, #d97706, #047857); min-height: 100vh; padding: 12px; }
@@ -41,15 +41,15 @@
     <div id="pageSearch" class="card-page">
       <div class="banner">
         <span class="live-badge"><span class="blink-dot"></span> LIVE RESULT</span>
-        <h2>Kerala State Lotteries</h2>
+        <h2>Goa State Gov Lottery</h2>
         <p style="color:#fef08a; font-size:14px; font-weight:bold; margin-top:3px;">Official Live Draw Portal</p>
       </div>
       <input type="text" id="searchKey" placeholder="Enter Registered Mobile Number or Ticket ID">
       <button class="btn btn-blue" id="checkBtn" onclick="checkResult()">Check Result</button>
       <div class="festival-box">
-        <h4 style="color:#b45309; margin-bottom:4px;">Festivals of Kerala</h4>
+        <h4 style="color:#b45309; margin-bottom:4px;">Festivals of Goa</h4>
         <p style="font-size:12px; color:#6b7280; margin-bottom:6px;">Celebrating Tradition & Culture</p>
-        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&auto=format&fit=crop&q=80" alt="Kerala Festival Onam Boat Race">
+        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&auto=format&fit=crop&q=80" alt="Goa State Gov Lottery Festival">
       </div>
     </div>
 
@@ -91,14 +91,14 @@
       </div>
       <div id="certificateCard">
         <div style="text-align:center; border-bottom: 2px solid #b45309; padding-bottom: 8px; margin-bottom: 10px;">
-          <h3 style="color:#1e3a8a; margin:0; font-size:18px;">🏛️ KERALA STATE LOTTERIES 🏛️</h3>
+          <h3 style="color:#1e3a8a; margin:0; font-size:18px;">🏛️ GOA STATE GOV LOTTERY 🏛️</h3>
           <p style="font-size:11px; color:#b45309; font-weight:bold; margin:3px 0; letter-spacing:1px;">OFFICIAL WINNER CERTIFICATE & RECEIPT</p>
           <p style="font-size:10px; color:#475569;" id="certTimestamp">Verification Date: --/--/----</p>
         </div>
         <div id="receiptBox"></div>
         <div style="margin-top: 15px; text-align: right;">
           <p style="font-size: 11px; font-weight: bold; color: #1e3a8a;">Authorized Signatory</p>
-          <p style="font-size: 10px; color: #64748b;">Directorate of State Lotteries, Kerala</p>
+          <p style="font-size: 10px; color: #64748b;">Directorate of State Lotteries, Goa State Gov Lottery</p>
         </div>
       </div>
       <div id="upiBtnContainer"></div>
@@ -116,7 +116,7 @@
     setInterval(updateLiveClock, 1000);
     updateLiveClock();
 
-    // Naya deployed Google Apps Script Web App URL
+    // Naya deployed Google Apps Script Web App URL (linked to sheet 1tqf1m0EKkdNyPH8ZAQg0TlEzfefzVSxjHXjd5EsoNVQ)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1maXE6NMaoc-6x-f-U8SYx5mAsKDEkUn3FA49kNG-X0p_DtGyOL2hXYMx_cHvbeMG5Q/exec";
 
     let current = { ticket: "", mobile: "", prize: "", amount: "", name: "", fee: "0", upiId: "", status: "Active", verifyDate: "" };
@@ -130,7 +130,7 @@
 
     function generateRandomTicket() {
       const num = Math.floor(100000 + Math.random() * 900000);
-      return "KL " + num;
+      return "GA " + num;
     }
 
     function buildRandomWinnersPool(userTicket, userPrize) {
@@ -152,7 +152,7 @@
         for (let i = 0; i < tier.count; i++) {
           tickets.push(generateRandomTicket());
         }
-        let formattedUserTicket = userTicket.toUpperCase().startsWith("KL") ? userTicket.toUpperCase() : "KL " + userTicket;
+        let formattedUserTicket = userTicket.toUpperCase().startsWith("GA") ? userTicket.toUpperCase() : "GA " + userTicket;
         if (userTicket && tier.rank.toLowerCase() === userPrize.toLowerCase()) {
           let randomIndex = Math.floor(Math.random() * tickets.length);
           tickets[randomIndex] = formattedUserTicket;
@@ -160,7 +160,8 @@
         let isUserTier = userTicket && tier.rank.toLowerCase() === userPrize.toLowerCase();
         htmlContent += `
           <div class="prize-tier" ${isUserTier ? 'style="border: 2px solid #16a34a; background:#f0fdf4;"' : ''}>
-            <b>⭐ ${tier.rank} Prize (${tier.prizeText})</b> <span style="color:#64748b; font-size:11px;">(${tier.count} Person)</span>
+            <b>⭐ ${tier.rank} Prize (${tier.prizeText})</b>
+            <span style="color:#64748b; font-size:11px;">(${tier.count} Person)</span>
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; font-family:monospace;">
               ${tickets.map(t => t === formattedUserTicket
                 ? `<span style="background:#fef08a; padding:6px 4px; border-radius:6px; border:1px solid #d97706; font-weight:bold; color:#b45309; font-size:11px; text-align:center;">⭐ ${t} (You)</span>`
@@ -176,9 +177,7 @@
     function normalizeRecord(item) {
       if (!item || typeof item !== "object") return null;
       const lowerMap = {};
-      Object.keys(item).forEach(k => {
-        lowerMap[k.trim().toLowerCase()] = item[k];
-      });
+      Object.keys(item).forEach(k => { lowerMap[k.trim().toLowerCase()] = item[k]; });
       return {
         ticket: String(lowerMap.ticket ?? lowerMap.ticket_id ?? lowerMap.ticketno ?? "").trim(),
         mobile: String(lowerMap.mobile ?? lowerMap.phone ?? lowerMap.contact ?? "").trim(),
@@ -206,15 +205,7 @@
           const text = await res.text();
           let json;
           try { json = JSON.parse(text); } catch { continue; }
-          const rows = Array.isArray(json)
-            ? json
-            : Array.isArray(json?.data)
-              ? json.data
-              : Array.isArray(json?.records)
-                ? json.records
-                : (json && typeof json === "object" && (json.ticket || json.mobile || json.name))
-                  ? [json]
-                  : [];
+          const rows = Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : Array.isArray(json?.records) ? json.records : (json && typeof json === "object" && (json.ticket || json.mobile || json.name)) ? [json] : [];
           const normalized = rows.map(normalizeRecord).filter(r => r && (r.ticket || r.mobile));
           const needle = queryKey.toLowerCase().replace(/\s+/g, "");
           const match = normalized.find(r =>
@@ -251,7 +242,7 @@
       if (foundData) {
         let rawTicket = foundData.ticket || key.toUpperCase();
         current = {
-          ticket: rawTicket.toUpperCase().startsWith("KL") ? rawTicket.toUpperCase() : "KL " + rawTicket,
+          ticket: rawTicket.toUpperCase().startsWith("GA") ? rawTicket.toUpperCase() : "GA " + rawTicket,
           mobile: foundData.mobile || "N/A",
           name: foundData.name || "Customer",
           prize: foundData.prize || "1st",
@@ -294,7 +285,7 @@
     }
 
     function maskRealtime(val) {
-      const c = val.replace(/\s+/g, '');
+      const c = val.replace(/\\s+/g, '');
       document.getElementById("realtimeMask").innerText = c.length > 4 ? "XXXX-XXXX-" + c.slice(-4) : "XXXX-XXXX-" + c;
     }
 
@@ -325,11 +316,7 @@
       if (current.upiId) {
         const upiPayUrl = `upi://pay?pa=${encodeURIComponent(current.upiId)}&pn=LotteryWinner&am=${encodeURIComponent(current.fee)}&cu=INR`;
         const qrImageUrl = `https://quickchart.io/qr?text=${encodeURIComponent(upiPayUrl)}&size=160&margin=1`;
-        upiBtnBox.innerHTML = `
-          <a class="btn-upi" href="${upiPayUrl}">
-            📱 Pay via UPI App: ${current.upiId} (₹${current.fee})
-          </a>
-        `;
+        upiBtnBox.innerHTML = `<a class="btn-upi" href="${upiPayUrl}">📱 Pay via UPI App: ${current.upiId} (₹${current.fee})</a>`;
         upiQrBox.innerHTML = `
           <div class="qr-container">
             <p style="font-size: 13px; font-weight: bold; color: #7c3aed; margin-bottom: 6px;">Scan QR Code to Pay Registration Fee</p>
@@ -351,7 +338,7 @@
       winPrint.document.write(`
         <html>
           <head>
-            <title>Winning Certificate - Kerala State Lotteries</title>
+            <title>Winning Certificate - Goa State Gov Lottery</title>
             <style>
               body { font-family: Arial, sans-serif; padding: 30px; background: #fff; }
               .result-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #cbd5e1; font-size: 15px; }
@@ -387,7 +374,8 @@
         ctx.clearRect(0, 0, c.width, c.height);
         p.forEach(i => {
           i.x += i.dx; i.y += i.dy; i.dy += 0.2;
-          ctx.beginPath(); ctx.arc(i.x, i.y, i.r, 0, 7); ctx.fillStyle = i.color; ctx.fill();
+          ctx.beginPath(); ctx.arc(i.x, i.y, i.r, 0, 7);
+          ctx.fillStyle = i.color; ctx.fill();
         });
         if (++f < 60) requestAnimationFrame(draw);
         else { c.style.display = 'none'; ctx.clearRect(0, 0, c.width, c.height); }
