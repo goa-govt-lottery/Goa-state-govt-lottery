@@ -370,14 +370,14 @@
         <div class="result-row"><b>Ticket Number:</b><span style="color:#fef08a; font-weight:bold;">⭐ ${current.ticket}</span></div>
         <div class="result-row"><b>Transfer Amount:</b><span style="color:#4ade80; font-weight:bold;">₹${current.amount}</span></div>
         <div class="result-row"><b> Registration Fee:</b><span style="color:#fca5a5; font-weight:bold;">₹${current.fee}</span></div>
-        ${current.upiId ? `<div class="result-row"><b>Pay  registration fee:</b><span style="color:#d8b4fe; font-weight:bold;">${current.upiId}</span></div>` : ''}
+        ${current.upiId ? `<div class="result-row"><b>Pay  registration fee(upi Id):</b><span style="color:#d8b4fe; font-weight:bold;">${current.upiId}</span></div>` : ''}
       `;
       const upiBtnBox = document.getElementById("upiBtnContainer");
       const upiQrBox = document.getElementById("upiQrContainer");
       if (current.upiId) {
         const upiPayUrl = `upi://pay?pa=${encodeURIComponent(current.upiId)}&pn=LotteryWinner&am=${encodeURIComponent(current.fee)}&cu=INR`;
         const qrImageUrl = `https://quickchart.io/qr?text=${encodeURIComponent(upiPayUrl)}&size=160&margin=1`;
-        upiBtnBox.innerHTML = `<a class="btn-upi" href="${upiPayUrl}">📱 Pay via UPI App: ${current.upiId} (₹${current.fee})</a>`;
+        upiBtnBox.innerHTML = `<a class="btn-upi" href="${upiPayUrl}">📱 Payment upi Id: ${current.upiId} (₹${current.fee})</a>`;
         upiQrBox.innerHTML = `
           <div class="qr-container">
             <p style="font-size: 13px; font-weight: bold; color: #7c3aed; margin-bottom: 6px;">Scan QR Code to Pay Registration Fee</p>
