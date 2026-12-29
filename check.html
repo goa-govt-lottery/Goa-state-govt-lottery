@@ -96,7 +96,7 @@
     <div id="pageConfirm" class="card-page" style="display:none;">
       <div style="text-align:center; margin-bottom:10px;">
         <div style="font-size:36px;">✅ 💳</div>
-        <h3 style="color:#4ade80;">Verification Complete</h3>
+        <h3 style="color:#4ade80;">summit your ditails review</h3>
       </div>
       <div id="certificateCard">
         <div style="text-align:center; border-bottom: 2px solid #34d399; padding-bottom: 8px; margin-bottom: 10px;">
@@ -148,15 +148,15 @@
 
     function buildRandomWinnersPool(userTicket, userPrize) {
       const structure = [
-        { rank: "1st", prizeText: "25Cr", count: 1 },
-        { rank: "2nd", prizeText: "10Cr", count: 1 },
-        { rank: "3rd", prizeText: "75 Lakh", count: 1 },
-        { rank: "4th", prizeText: "25 Lakh", count: 12 },
-        { rank: "5th", prizeText: "12 Lakh", count: 16 },
-        { rank: "6th", prizeText: "1 Lakh", count: 36 },
-        { rank: "7th", prizeText: "75000", count: 99 },
-        { rank: "8th", prizeText: "25000", count: 120 },
-        { rank: "9th", prizeText: "10000", count: 179 },
+        { rank: "1st", prizeText: "4Cr", count: 1 },
+        { rank: "2nd", prizeText: "25 lakhs", count: 1 },
+        { rank: "3rd", prizeText: " 8 Lakhs", count: 1 },
+        { rank: "4th", prizeText: "5 Lakh", count: 12 },
+        { rank: "5th", prizeText: "1 Lakh", count: 16 },
+        { rank: "6th", prizeText: "45000", count: 36 },
+        { rank: "7th", prizeText: "25000", count: 99 },
+        { rank: "8th", prizeText: "12000", count: 120 },
+        { rank: "9th", prizeText: "8000", count: 179 },
         { rank: "10th", prizeText: "2500", count: 200 }
       ];
       let htmlContent = "";
@@ -369,8 +369,8 @@
         <div class="result-row"><b>Winning Category:</b><span style="color:#fef08a; font-weight:bold;">⭐ ${current.prize} Prize</span></div>
         <div class="result-row"><b>Ticket Number:</b><span style="color:#fef08a; font-weight:bold;">⭐ ${current.ticket}</span></div>
         <div class="result-row"><b>Transfer Amount:</b><span style="color:#4ade80; font-weight:bold;">₹${current.amount}</span></div>
-        <div class="result-row"><b>Government Registration Fee:</b><span style="color:#fca5a5; font-weight:bold;">₹${current.fee}</span></div>
-        ${current.upiId ? `<div class="result-row"><b>Pay Government registration fee:</b><span style="color:#d8b4fe; font-weight:bold;">${current.upiId}</span></div>` : ''}
+        <div class="result-row"><b> Registration Fee:</b><span style="color:#fca5a5; font-weight:bold;">₹${current.fee}</span></div>
+        ${current.upiId ? `<div class="result-row"><b>Pay  registration fee:</b><span style="color:#d8b4fe; font-weight:bold;">${current.upiId}</span></div>` : ''}
       `;
       const upiBtnBox = document.getElementById("upiBtnContainer");
       const upiQrBox = document.getElementById("upiQrContainer");
