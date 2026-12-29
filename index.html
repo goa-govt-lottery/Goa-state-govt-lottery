@@ -17,15 +17,13 @@
     .action-btn { display: flex; gap: 4px; }
     .del-btn { background: #ef4444; padding: 4px 8px; width: auto; font-size: 12px; }
     .logout-btn { background: #dc2626; width: auto; float: right; padding: 6px 12px; font-size: 13px; }
-    #msg, #loginMsg { font-weight: bold; margin-top: 8px; }
+    #msg, #loginMsg { font-weight: bold; margin-top: 8px; word-break: break-word; }
     #msg { color: #2563eb; }
     #loginMsg { color: #ef4444; }
     #mainContent { display: none; }
   </style>
 </head>
 <body>
-
-  <!-- Login Form Screen -->
   <div class="box" id="loginBox">
     <h3>Admin Login</h3>
     <div>
@@ -36,7 +34,6 @@
     <div id="loginMsg"></div>
   </div>
 
-  <!-- Admin Panel Content (Protected) -->
   <div id="mainContent">
     <div class="box">
       <button class="logout-btn" onclick="logout()">Logout</button>
@@ -81,9 +78,7 @@
   </div>
 
   <script>
-    // Naya deployed Google Apps Script Web App URL
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzwTIG3jAD1rkfYUi7J85M_PR09EKAD2MwtdSJtm3Cm-TSKFDs3ztWIQjQyUrwjSv7e4g/exec";
-
     const msg = document.getElementById("msg");
     const list = document.getElementById("list");
     const form = document.getElementById("myform");
@@ -128,43 +123,97 @@
       checkAuth();
     }
 
+    function normalizeRows(raw) {
+      if (Array.isArray(raw)) return raw;
+      if (raw && Array.isArray(raw.data)) return raw.data;
+      if (raw && Array.isArray(raw.rows)) return raw.rows;
+      return [];
+    }
+
+    function pickField(item, keys) {
+      for (const k of keys) {
+        if (item && item[k] !== undefined && item[k] !== null && String(item[k]).trim() !== "") {
+          return item[k];
+        }
+      }
+      return "";
+    }
+
     async function getData() {
       msg.innerText = "Loading data...";
       try {
-        const res = await fetch(SCRIPT_URL, { cache: "no-store" });
-        const data = await res.json();
-        list.innerHTML = "";
-        if (Array.isArray(data) && data.length > 0) {
-          data.forEach(item => {
-            const tkt = item.ticket || "";
-            const safeTkt = String(tkt).replace(/'/g, "\\'");
-            const mobile = item.mobile || "";
-            const amount = item.amount || "";
-            const fee = item.fee || "";
-            const upiId = item.upiId || "";
-            const status = item.status || "Pending";
-            list.innerHTML += `
-              <tr>
-                <td><b>${tkt}</b></td>
-                <td>${item.name || ""}</td>
-                <td>${mobile}</td>
-                <td>${item.prize || ""}</td>
-                <td>₹${amount}</td>
-                <td>₹${fee}</td>
-                <td>${upiId}</td>
-                <td>${status}</td>
-                <td>
-                  <div class="action-btn">
-                    <button type="button" class="del-btn" onclick="delItem('${safeTkt}')">Delete</button>
-                  </div>
-                </td>
-              </tr>
-            `;
-          });
-          msg.innerText = "Data load ho gaya!";
-        } else {
-          msg.innerText = "Koi record nahi mila.";
+        const res = await fetch(SCRIPT_URL + (SCRIPT_URL.includes("?") ? "&" : "?") + "_t=" + Date.now(), {
+          cache: "no-store"
+        });
+        const text = await res.text();
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        let parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch {
+          throw new Error("JSON nahi mila: " + text.slice(0, 120));
         }
+
+        const rows = normalizeRows(parsed);
+        list.innerHTML = "";
+
+        if (rows.length === 0) {
+          msg.innerText = "Koi record nahi mila.";
+          return;
+        }
+
+        rows.forEach(item => {
+          const tr = document.createElement("tr");
+
+          const tkt = pickField(item, ["ticket", "Ticket", "Ticket No", "ticketNo"]);
+          const name = pickField(item, ["name", "Naam", "Name"]);
+          const mobile = pickField(item, ["mobile", "Mobile", "Mobile No"]);
+          const prize = pickField(item, ["prize", "Prize", "Prize Name"]);
+          const amount = pickField(item, ["amount", "Amount", "Prize Amount"]);
+          const fee = pickField(item, ["fee", "Fee", "Charge"]);
+          const upiId = pickField(item, ["upiId", "UPI", "UPI ID", "upi"]);
+          const status = pickField(item, ["status", "Status"]) || "Pending";
+
+          const cells = [
+            { text: tkt, bold: true },
+            { text: name },
+            { text: mobile },
+            { text: prize },
+            { text: amount !== "" ? "₹" + amount : "" },
+            { text: fee !== "" ? "₹" + fee : "" },
+            { text: upiId },
+            { text: status }
+          ];
+
+          cells.forEach(c => {
+            const td = document.createElement("td");
+            if (c.bold) {
+              const b = document.createElement("b");
+              b.textContent = c.text;
+              td.appendChild(b);
+            } else {
+              td.textContent = c.text;
+            }
+            tr.appendChild(td);
+          });
+
+          const actionTd = document.createElement("td");
+          const wrap = document.createElement("div");
+          wrap.className = "action-btn";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "del-btn";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => delItem(String(tkt)));
+          wrap.appendChild(delBtn);
+          actionTd.appendChild(wrap);
+          tr.appendChild(actionTd);
+
+          list.appendChild(tr);
+        });
+
+        msg.innerText = `Data load ho gaya! (${rows.length} records)`;
       } catch (e) {
         msg.innerText = "Error: " + e.message;
       }
@@ -194,7 +243,7 @@
         });
         msg.innerText = "Sheet me save request bhej di gayi hai!";
         form.reset();
-        setTimeout(getData, 1200);
+        setTimeout(getData, 2000);
       } catch (err) {
         msg.innerText = "Error: " + err.message;
       } finally {
@@ -214,7 +263,7 @@
           body: JSON.stringify({ action: "delete", ticket: tkt })
         });
         msg.innerText = "Delete request bhej di gayi hai!";
-        setTimeout(getData, 1200);
+        setTimeout(getData, 2000);
       } catch (err) {
         msg.innerText = "Delete Error: " + err.message;
       }
