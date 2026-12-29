@@ -1,1 +1,0 @@
-# Goa-state-govt-lottery
